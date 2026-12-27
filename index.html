@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Treasure of the Padma</title>
+<meta name="claude:search" content="A top-down pixel-art adventure game set in a Bangladeshi village. You play a boy in a blue cap and orange scarf who explores rice paddies, a jungle, misty hills and a river, fights frogs and toads to gain XP and levels, talks to villagers and searches for a secret treasure on a river island. Zelda-like action RPG with a folk-style soundtrack and sound effects, played in the browser with keyboard or touch controls.">
+<link rel="icon" href="assets/sprites/hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Page "housing" around the game, in the green and red of the Bangladeshi flag. */
+  :root { color-scheme: dark; --bg: #0b3b2c; --ink: #f4f7f2; --accent: #f42a41; --gold: #f2c14e; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; overflow-x: clip; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; padding: 14px 16px 10px; }
+  .sun { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); flex: none; }
+  h1 { font: 600 clamp(24px, 4vw, 38px)/1.05 "Pixelify Sans", monospace; margin: 0; }
+  header p { margin: 0; opacity: .8; }
+  main { max-width: 1240px; margin: 0 auto; padding: 0 16px 24px; }
+  /* The game keeps a 16:9 shape and never gets taller than the window. */
+  #game { width: 100%; max-width: calc((100vh - 150px) * 16 / 9); aspect-ratio: 16 / 9; margin: 0 auto;
+          border: 4px solid var(--gold); border-radius: 10px; overflow: hidden; background: #08201a; }
+  #game canvas { display: block; }
+  .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  kbd { font: 600 13px "Pixelify Sans", monospace; background: #f4f7f2; color: #0b3b2c; border-radius: 4px; padding: 1px 6px; }
+
+  /* Touch controls: only shown on phones and tablets. */
+  .touch { display: none; justify-content: space-between; align-items: center; margin-top: 14px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  @media (pointer: coarse) { .touch { display: flex; } .keys { display: none; } }
+  .pad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 4px; }
+  .pad button[data-dir=up] { grid-area: 1 / 2; } .pad button[data-dir=left] { grid-area: 2 / 1; }
+  .pad button[data-dir=right] { grid-area: 2 / 3; } .pad button[data-dir=down] { grid-area: 3 / 2; }
+  .touch button { font: 600 18px "Pixelify Sans", monospace; color: var(--ink); background: #155c45; border: 3px solid var(--gold); border-radius: 12px; touch-action: none; }
+  .touch button:active { background: var(--gold); color: #0b3b2c; }
+  .acts { display: flex; gap: 12px; }
+  .acts button { width: 84px; height: 84px; border-radius: 50%; }
+  .acts button[data-act=attack] { background: var(--accent); }
+  #mute { margin-left: auto; min-height: 44px; padding: 0 16px; font: 600 16px "Pixelify Sans", monospace; color: var(--ink); background: #155c45; border: 3px solid var(--gold); border-radius: 10px; cursor: pointer; }
+  #mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="sun" aria-hidden="true"></div>
+  <h1>The Treasure of the Padma</h1>
+  <p>Explore the village, grow stronger, and find the treasure hidden in the river.</p>
+  <button id="mute" type="button">Sound: on</button>
+</header>
+<main>
+  <div id="game"></div>
+
+  <ul class="keys">
+    <li><kbd>WASD</kbd> / <kbd>Arrows</kbd> move</li>
+    <li><kbd>Space</kbd> swing stick</li>
+    <li><kbd>E</kbd> talk / open</li>
+    <li><kbd>M</kbd> mute</li>
+    <li><kbd>Enter</kbd> start</li>
+  </ul>
+
+  <div class="touch">
+    <div class="pad">
+      <button data-dir="up" aria-label="Up">&#9650;</button>
+      <button data-dir="left" aria-label="Left">&#9664;</button>
+      <button data-dir="right" aria-label="Right">&#9654;</button>
+      <button data-dir="down" aria-label="Down">&#9660;</button>
+    </div>
+    <div class="acts">
+      <button data-act="interact">Talk</button>
+      <button data-act="attack">Hit</button>
+    </div>
+  </div>
+</main>
+
+<!-- Phaser 3 game engine, loaded from a CDN as a global "Phaser" variable. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
+<!-- Our game. type="module" lets the files use import/export. -->
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "project": { "name": "Bangladesh Adventure", "id": "d2a759a4-132f-4c8a-8f95-3e6c14601fc3" },
+  "assets": [
+    { "label": "hero",     "file": "assets/sprites/hero.png",     "asset_id": "3bdcc531-d853-48b2-b186-30c1bb3020c2", "sha12": "2c78d7ac2269" },
+    { "label": "enemy",    "file": "assets/sprites/enemy.png",    "asset_id": "7440f739-1939-42e6-9e1c-6fdf97abb72f", "sha12": "64c162c2e008" },
+    { "label": "villager", "file": "assets/sprites/villager.png", "asset_id": "1f4bc98f-1d45-4e5e-ba52-ce477108ed8a", "sha12": "1eb938ae3ff7" },
+    { "label": "chest",    "file": "assets/sprites/chest.png",    "asset_id": "88379c85-72c6-4693-b019-221dda6f53ce", "sha12": "85aa8e57d20e" },
+    { "label": "hut",      "file": "assets/sprites/hut.png",      "asset_id": "6170d819-b650-419c-adc2-435f7f73e4bd", "sha12": "a8bb03b25cb2" },
+    { "label": "palm",     "file": "assets/sprites/palm.png",     "asset_id": "6cd4b960-ed92-4140-93d3-d53d445c94ad", "sha12": "2cdd9f631c3d" }
+  ]
+}
